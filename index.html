@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tower Defense Game</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #eee;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #e94560;
+      letter-spacing: 2px;
+    }
+    #gameContainer {
+      position: relative;
+    }
+    canvas {
+      border: 2px solid #e94560;
+      display: block;
+      background: #16213e;
+    }
+    #ui {
+      display: flex;
+      justify-content: space-between;
+      width: 800px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+    #ui span { color: #a8dadc; }
+    #ui strong { color: #e94560; }
+    #controls {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      font-weight: bold;
+      color: #e94560;
+      text-shadow: 0 0 10px #e94560;
+      display: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>TOWER DEFENSE</h1>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <div id="message"></div>
+  </div>
+  <div id="ui">
+    <span>❤️ Lives: <strong id="livesDisplay">20</strong></span>
+    <span>💰 Gold: <strong id="goldDisplay">150</strong></span>
+    <span>🌊 Wave: <strong id="waveDisplay">1</strong></span>
+    <span>⭐ Score: <strong id="scoreDisplay">0</strong></span>
+    <span>🏰 Tower Cost: <strong>50g</strong> | Click grid to place</span>
+  </div>
+  <div id="controls">
+    [SPACE] Start Next Wave &nbsp;|&nbsp; [R] Restart &nbsp;|&nbsp; Click on path grid to place tower
+  </div>
+
+  <script src="js/enemy.js"></script>
+  <script src="js/tower.js"></script>
+  <script src="js/wave.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
